@@ -1,0 +1,42 @@
+<div id='animationWindow'></div>
+
+<script >
+import { baseUrl } from "@/utils/functions";
+import lottie, { type AnimationItem } from "lottie-web";
+import gsap from "gsap";
+
+const container = gsap.utils.toArray<Element>('#animationWindow')[0];
+
+if (container) {
+  const animation: AnimationItem = lottie.loadAnimation({
+    container,
+    renderer: 'svg',
+    loop: false,
+    autoplay: false,
+    path: baseUrl('/assets/lottie.json'),
+    rendererSettings: {
+      preserveAspectRatio: 'xMidYMid slice'
+    }
+  });
+
+  const playhead = { frame: 1 };
+
+  animation.addEventListener('DOMLoaded', () => {
+    gsap.fromTo(
+      playhead,
+      {
+        frame: animation.totalFrames - 1
+      },
+      {
+        frame: 1,
+        ease: 'none',
+        duration: 10,
+        repeat: -1,
+        onUpdate: () => {
+          animation.goToAndStop(playhead.frame, true);
+        }
+      }
+    );
+  });
+}
+</script>
